@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project ALFA | Open engineering for real city problems, starting in Thane</title>
+<meta name="description" content="Fly over a live 3D model of Thane, test rising water, pin a problem you know, and join open competitions that give every drawing away free.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Project ALFA: fly over Thane and fix what you see">
+<meta property="og:description" content="A live 3D city, a water-level test and open engineering competitions. Every drawing and line of code is free.">
+<!-- After deployment, make og:image an absolute https URL so link previews work. -->
+<meta property="og:image" content="assets/share-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='14' fill='%2332734d'/%3E%3Cg fill='white' transform='translate(0 13)'%3E%3Cellipse cx='16' cy='8' rx='10' ry='4'/%3E%3Cpath d='M4 34V24h4v6h4v-8h5v6h4v-8h5v7h5v-9h5v8h5v-5h5v8h5V19h5v15z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NGO","name":"ALFA Foundation","alternateName":"Project ALFA","email":"response@thealfaproject.org","description":"Open engineering competitions for real city problems."}
+</script>
+<script>
+  (() => {
+    let theme, visited;
+    try {
+      theme = localStorage.getItem('alfa-theme');
+      visited = localStorage.getItem('alfa-visited');
+      localStorage.setItem('alfa-visited', '1');
+    } catch {}
+    if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
+    if (!visited && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('opening');
+    }
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#join">Skip to sign-up</a>
+<canvas class="particle-field" aria-hidden="true"></canvas>
+<div class="pointer-field" aria-hidden="true"></div>
+<div class="intro" aria-hidden="true"><span>Project ALFA</span></div>
+
+<header class="nav">
+  <a class="brand" href="#top">Project ALFA</a>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a href="#tour">Fly the cargo line</a>
+    <a href="#explore">Explore the city</a>
+    <a href="#film">Film</a>
+    <a href="#themes">Themes</a>
+    <a href="#roles">Take part</a>
+  </nav>
+  <button class="pill menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  <button class="pill" type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+  <a class="btn btn-primary nav-join" href="#join">Join ALFA</a>
+</header>
+
+<main>
+<div class="world" id="world">
+  <div class="stage" id="stage">
+    <img class="poster" src="assets/frames/S01.webp" alt="3D model of Thane with the forested Yeoor hills behind">
+    <canvas id="city" aria-label="Live 3D model of Thane. In the explore section, drag or use arrow keys to turn, plus and minus to zoom." role="img"></canvas>
+    <div class="overlay" id="overlay">
+      <div class="tooltip" id="tooltip" hidden></div>
+    </div>
+    <p class="stage-status" id="status" role="status">Loading the city</p>
+  </div>
+
+  <div class="scrolly">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <h1>A look from above, a fix from the ground up.</h1>
+        <p>Open competitions that solve real city problems. Every drawing and line of code is free.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#join">Join ALFA</a>
+          <a class="btn" href="#tour">Fly the cargo line</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="tour">
+      <article class="chapter" data-shot="S01">
+        <div class="chapter-card">
+          <h2>Follow one container across Thane</h2>
+          <p>A concept for moving freight over and under the streets, flown through a 3D model of the city.</p>
+          <button class="shot-btn" type="button" data-watch="S01"><img src="assets/frames/S01.webp" alt="" loading="lazy"><span>Watch this shot</span></button>
+        </div>
+      </article>
+      <article class="chapter" data-shot="S04">
+        <div class="chapter-card">
+          <h3>Across Kasheli creek</h3>
+          <p>A new cargo bridge beside the road bridge, with container carriers on a string rail and cargo pipes below the deck.</p>
+          <button class="shot-btn" type="button" data-watch="S02" data-through="S04"><img src="assets/frames/S04.webp" alt="" loading="lazy"><span>Watch this shot</span></button>
+        </div>
+      </article>
+      <article class="chapter" data-shot="S05">
+        <div class="chapter-card">
+          <h3>The split at Balkum</h3>
+          <p>The rail turns towards the Yeoor foothills. The pipes drop into a hub and carry on underground.</p>
+          <button class="shot-btn" type="button" data-watch="S05" data-through="S06"><img src="assets/frames/S05.webp" alt="" loading="lazy"><span>Watch this shot</span></button>
+        </div>
+      </article>
+      <article class="chapter" data-shot="S07">
+        <div class="chapter-card">
+          <h3>Over Ghodbunder Road</h3>
+          <p>Containers pass above the traffic instead of joining it.</p>
+          <button class="shot-btn" type="button" data-watch="S07" data-through="S08"><img src="assets/frames/S07.webp" alt="" loading="lazy"><span>Watch this shot</span></button>
+        </div>
+      </article>
+      <article class="chapter" data-shot="S09">
+        <div class="chapter-card">
+          <h3>Into the Wagle yard</h3>
+          <p>A gantry moves each container onto a robotic carrier for the last stretch by road.</p>
+          <button class="shot-btn" type="button" data-watch="S09" data-through="S11"><img src="assets/frames/S09.webp" alt="" loading="lazy"><span>Watch this shot</span></button>
+        </div>
+      </article>
+      <article class="chapter" data-shot="S13" data-xray="1">
+        <div class="chapter-card">
+          <h3>Under LBS Marg</h3>
+          <p>Small pods carry freight below the street, so fewer heavy trucks need to use it.</p>
+          <button class="shot-btn" type="button" data-watch="S12" data-through="S14"><img src="assets/frames/S13.webp" alt="" loading="lazy"><span>Watch this shot</span></button>
+        </div>
+      </article>
+      <article class="chapter" data-shot="S17">
+        <div class="chapter-card">
+          <h3>The last mile</h3>
+          <p>Autonomous vans leave the Wagle depot for the neighbourhood.</p>
+          <button class="shot-btn" type="button" data-watch="S15" data-through="S17"><img src="assets/frames/S17.webp" alt="" loading="lazy"><span>Watch this shot</span></button>
+        </div>
+      </article>
+    </div>
+
+    <section class="explore" id="explore" aria-labelledby="exploreTitle">
+      <div class="explore-inner">
+        <div class="panel" id="panel">
+          <h2 id="exploreTitle">Now test the city yourself</h2>
+          <p>Drag to turn it. Pinch, or hold Ctrl and scroll, to zoom. Shift-drag to move.</p>
+
+          <div>
+            <p class="group-label">Jump to</p>
+            <div class="row">
+              <button class="pill" type="button" data-go="city">Whole city</button>
+              <button class="pill" type="button" data-go="S04">Kasheli creek</button>
+              <button class="pill" type="button" data-go="S13">LBS Marg</button>
+              <button class="pill" type="button" data-go="S09">Wagle yard</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="group-label" for="flood">Raise the water</label>
+            <div class="flood-read"><output id="floodLevel" for="flood">0 m</output><span id="floodCount" aria-live="polite" class="note"></span></div>
+            <input id="flood" type="range" min="0" max="12" step="0.5" value="0">
+            <p class="note">A flat water-level test on the model's ground heights. It is not a flood forecast.</p>
+          </div>
+
+          <div>
+            <p class="group-label">Show</p>
+            <div class="row">
+              <button class="pill" type="button" data-layer="routes" aria-pressed="true">Cargo routes</button>
+              <button class="pill" type="button" data-layer="xray" aria-pressed="false">Underground</button>
+              <button class="pill" type="button" data-layer="traffic" aria-pressed="true">Traffic</button>
+              <button class="pill" type="button" data-layer="trees" aria-pressed="true">Trees</button>
+            </div>
+          </div>
+
+          <div>
+            <p class="group-label">Know a problem spot?</p>
+            <div class="row">
+              <button class="btn btn-primary btn-sm" type="button" id="pinBtn" aria-pressed="false">Pin a problem</button>
+              <button class="btn btn-sm" type="button" id="linkBtn">Copy link to view</button>
+            </div>
+            <ul class="pin-list" id="pinList"></ul>
+            <p class="note">Pins stay on this device until sign-ups open.</p>
+          </div>
+
+          <dl class="stats">
+            <div><dt>Buildings modelled</dt><dd id="statBuildings">158,246</dd></div>
+            <div><dt>Area covered</dt><dd id="statArea">361 km²</dd></div>
+          </dl>
+          <p class="note">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Overture Maps and Copernicus.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="section" id="film">
+  <header>
+    <h2>The film, shot by shot</h2>
+    <p>Under two minutes, rendered from the same model you just explored. It shows a proposal, not something already built.</p>
+  </header>
+  <div class="film-frame" data-tilt>
+    <video id="film-video" src="assets/film.mp4" poster="assets/frames/S01.webp" controls muted playsinline preload="none"></video>
+    <div class="film-bar">
+      <h3 id="shotTitle">Thane under the Yeoor hills</h3>
+      <button class="btn btn-sm" type="button" id="standBtn">Stand here in 3D</button>
+    </div>
+  </div>
+  <ol class="reel" id="reel" aria-label="Film shots"></ol>
+</section>
+
+<section class="section" id="themes">
+  <header>
+    <h2>Five problems, taken up one at a time</h2>
+  </header>
+  <div class="bento">
+    <article class="theme-card" data-tilt>
+      <img src="assets/frames/S02.webp" alt="Bridges crossing Kasheli creek in the model" loading="lazy">
+      <div><h3>Disaster preparedness</h3><p>Early warning, shelter logistics and structures that cope with floods.</p><button class="text-btn" type="button" id="tryFlood">Run the water test</button></div>
+    </article>
+    <article class="theme-card" data-tilt>
+      <img src="assets/frames/S07.webp" alt="String rail carrying containers above a road" loading="lazy">
+      <div><h3>Logistical hurdles</h3><p>Move people and freight through dense cities without choking the streets.</p><a class="text-btn" href="#tour">Fly the cargo line</a></div>
+    </article>
+    <article class="theme-card" data-tilt>
+      <img src="assets/frames/S05.webp" alt="Mangroves and creek edge at Balkum" loading="lazy">
+      <div><h3>Pollution and waste</h3><p>Trace where air, water and land pollution starts, then stop it there.</p></div>
+    </article>
+    <article class="theme-card" data-tilt>
+      <img src="assets/frames/S08.webp" alt="Dense housing below the Yeoor foothills" loading="lazy">
+      <div><h3>Property and land records</h3><p>Boundaries anyone can check against a surveyed digital twin.</p></div>
+    </article>
+    <article class="theme-card" data-tilt>
+      <img src="assets/frames/S10.webp" alt="Gantry crane inside a transfer shed" loading="lazy">
+      <div><h3>5D planning and tracking</h3><p>Follow the progress and cost of public and private works as they happen.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="roles">
+  <header>
+    <h2>Find your place in it</h2>
+  </header>
+  <div class="roles">
+    <div class="role-tabs" role="tablist" aria-label="Who are you?" aria-orientation="vertical">
+      <button class="pill" role="tab" type="button" data-role="developer" aria-selected="true">I write software</button>
+      <button class="pill" role="tab" type="button" data-role="engineer" aria-selected="false">I design and build</button>
+      <button class="pill" role="tab" type="button" data-role="panelist" aria-selected="false">I have 10+ years in a field</button>
+      <button class="pill" role="tab" type="button" data-role="supporter" aria-selected="false">I can fund or advise</button>
+      <button class="pill" role="tab" type="button" data-role="resident" aria-selected="false">I live with the problem</button>
+    </div>
+    <div class="role-panel" role="tabpanel" aria-live="polite" data-tilt>
+      <h3 id="roleTitle">Build the digital twin</h3>
+      <p id="roleText">Mapping, verification and offline-first sync. It is the layer every other project stands on.</p>
+      <p class="need" id="roleNeed">Contestants must be 16 or older.</p>
+      <a class="btn btn-primary" href="#join" id="roleJoin">Join ALFA</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <header>
+    <h2>From sign-up to a signed-off drawing</h2>
+  </header>
+  <ol class="steps">
+    <li><h3>Register a team</h3><p>A lead signs up and brings in up to 20 members.</p></li>
+    <li><h3>Pick a project</h3><p>Join one inside the current theme, or propose your own.</p></li>
+    <li><h3>Build with guidance</h3><p>Panelists score progress and approve requests for resources.</p></li>
+    <li><h3>Publish it free</h3><p>Approved work is released as open source. Top teams are rewarded.</p></li>
+  </ol>
+  <div class="timeline">
+    <div><strong>2026-2027</strong><p>Approved drawings, proven source code, working scale models and animation.</p></div>
+    <div><strong>2027-2028</strong><p>Full-scale models with working features.</p></div>
+    <div><strong>2028-2029</strong><p>Real-life implementation.</p></div>
+  </div>
+</section>
+
+<section class="section join" id="join">
+  <div>
+    <h2>What would you fix first?</h2>
+    <p>ALFA Foundation is getting started and needs people more than anything else.</p>
+    <ul class="needs" aria-label="What ALFA needs">
+      <li>Technical guidance</li><li>Legal advice</li><li>Domain experts</li><li>Volunteers</li><li>Funding</li><li>Word of mouth</li>
+    </ul>
+    <button class="btn" type="button" id="shareBtn">Share this page</button>
+  </div>
+  <form id="joinForm">
+    <div class="two">
+      <label class="field">Name<input name="name" autocomplete="name" required></label>
+      <label class="field">Email<input name="email" type="email" autocomplete="email" required></label>
+    </div>
+    <label class="field">How would you help?
+      <select name="role">
+        <option value="developer">Software and data</option>
+        <option value="engineer">Engineering and design</option>
+        <option value="panelist">Expert panelist</option>
+        <option value="supporter">Funding or advice</option>
+        <option value="resident">Reporting local problems</option>
+      </select>
+    </label>
+    <label class="field">Which problem should ALFA take on first?<textarea name="problem" required></textarea></label>
+    <label class="check"><input type="checkbox" name="age" required><span>I am 16 or older. If I am under 18, a guardian will consent before I compete.</span></label>
+    <button class="btn btn-primary" type="submit">Join ALFA</button>
+    <p class="note">This preview has no server yet. The button opens a ready-written email in your mail app, and nothing is stored here.</p>
+    <button class="text-btn" type="button" id="copyMsg">Copy the message instead</button>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div>
+    <span class="brand">Project ALFA</span>
+    <p>An ALFA Foundation initiative, a Section 8 non-profit company.</p>
+    <p><a href="mailto:response@thealfaproject.org">response@thealfaproject.org</a></p>
+  </div>
+  <p>Religion, sports, fashion, entertainment and politics are off-topic here.</p>
+  <p class="credit">City model and film: map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) and Overture Maps buildings, including Google Open Buildings and Microsoft footprints. Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+</footer>
+
+<dialog id="shotDialog" aria-labelledby="dialogTitle">
+  <video id="dialogVideo" muted playsinline controls preload="none"></video>
+  <form method="dialog"><strong id="dialogTitle"></strong><button class="btn btn-sm">Close</button></form>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<noscript><p style="padding:6rem 1.5rem">The 3D city needs JavaScript. You can still <a href="assets/film.mp4">watch the film</a> or write to response@thealfaproject.org.</p></noscript>
+
+<script src="js/city.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
